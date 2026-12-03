@@ -1,0 +1,180 @@
+/* CRITICAL: THE FOLLOWING TAILWIND IMPORT MUST NEVER BE DELETED — DO NOT DELETE THIS COMMENT */
+@import 'tailwindcss';
+/* END TAILWIND IMPORTS — ALL OTHER CSS MUST GO BELOW THIS LINE */
+@import '../shared/tuf/tokens.css';
+
+@theme inline {
+  --color-brand-50: var(--tuf-blue-50);
+  --color-brand-100: var(--tuf-blue-100);
+  --color-brand-200: var(--tuf-blue-200);
+  --color-brand-300: var(--tuf-blue-300);
+  --color-brand-400: var(--tuf-blue-400);
+  --color-brand: var(--tuf-blue-500);
+  --color-brand-600: var(--tuf-blue-600);
+  --color-brand-700: var(--tuf-blue-700);
+  --color-brand-800: var(--tuf-blue-800);
+  --color-navy: var(--tuf-navy-950);
+  --color-navy-900: var(--tuf-navy-900);
+  --color-navy-800: var(--tuf-navy-800);
+  --color-navy-700: var(--tuf-navy-700);
+  --color-navy-500: var(--tuf-navy-500);
+  --color-navy-300: var(--tuf-navy-300);
+  --color-sand-50: var(--tuf-sand-50);
+  --color-sand-100: var(--tuf-sand-100);
+  --color-sand-200: var(--tuf-sand-200);
+  --color-sand-300: var(--tuf-sand-300);
+  --color-bg: var(--tuf-bg);
+  --color-bg-alt: var(--tuf-bg-alt);
+  --color-surface: var(--tuf-surface);
+  --color-sunken: var(--tuf-surface-sunken);
+  --color-ink: var(--tuf-text);
+  --color-muted: var(--tuf-text-muted);
+  --color-subtle: var(--tuf-text-subtle);
+  --color-line: var(--tuf-line);
+  --color-line-strong: var(--tuf-line-strong);
+  --color-success: var(--tuf-success);
+  --color-success-bg: var(--tuf-success-bg);
+  --color-warning: var(--tuf-warning);
+  --color-warning-bg: var(--tuf-warning-bg);
+  --color-danger: var(--tuf-danger);
+  --color-danger-bg: var(--tuf-danger-bg);
+
+  --font-display: var(--tuf-font-display);
+  --font-sans: var(--tuf-font-body);
+
+  --radius-sm: var(--tuf-radius-sm);
+  --radius-md: var(--tuf-radius-md);
+  --radius-lg: var(--tuf-radius-lg);
+  --radius-xl: var(--tuf-radius-xl);
+
+  --shadow-1: var(--tuf-shadow-1);
+  --shadow-2: var(--tuf-shadow-2);
+  --shadow-3: var(--tuf-shadow-3);
+
+  --ease-tuf: var(--tuf-ease-out);
+}
+
+/* ---- Editorial type scale: sentence case, tight display tracking ---- */
+@utility t-display {
+  font-family: var(--tuf-font-display);
+  font-weight: 700;
+  font-size: var(--tuf-text-display);
+  line-height: var(--tuf-leading-tight);
+  letter-spacing: -0.025em;
+}
+@utility t-h1 {
+  font-family: var(--tuf-font-display);
+  font-weight: 700;
+  font-size: var(--tuf-text-h1);
+  line-height: 1.12;
+  letter-spacing: -0.022em;
+}
+@utility t-h2 {
+  font-family: var(--tuf-font-display);
+  font-weight: 600;
+  font-size: var(--tuf-text-h2);
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+}
+@utility t-h3 {
+  font-family: var(--tuf-font-display);
+  font-weight: 600;
+  font-size: var(--tuf-text-h3);
+  line-height: var(--tuf-leading-snug);
+  letter-spacing: -0.014em;
+}
+@utility t-h4 {
+  font-family: var(--tuf-font-display);
+  font-weight: 600;
+  font-size: var(--tuf-text-h4);
+  line-height: 1.35;
+  letter-spacing: -0.008em;
+}
+@utility t-lead {
+  font-size: var(--tuf-text-lead);
+  line-height: 1.6;
+}
+@utility t-body {
+  font-size: var(--tuf-text-body);
+  line-height: var(--tuf-leading-body);
+}
+@utility t-small {
+  font-size: var(--tuf-text-small);
+  line-height: 1.55;
+}
+@utility t-caption {
+  font-size: var(--tuf-text-caption);
+  line-height: 1.45;
+  letter-spacing: 0.005em;
+}
+@utility measure {
+  max-width: var(--tuf-measure);
+}
+
+/* ---- Animated underline link (transform-only GPU draw) ---- */
+.tuf-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+.tuf-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.15em;
+  height: 1.5px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--tuf-dur-base) var(--tuf-ease-out);
+}
+.tuf-link:hover::after,
+.tuf-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* ---- Calm animated focus rings for form fields ---- */
+.tuf-input {
+  transition: border-color var(--tuf-dur-fast) var(--tuf-ease-out), box-shadow var(--tuf-dur-fast) var(--tuf-ease-out);
+}
+.tuf-input:focus {
+  outline: none;
+  border-color: var(--tuf-focus);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--tuf-focus) 18%, transparent);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    overflow-x: clip;
+  }
+  body {
+    font-family: var(--tuf-font-body);
+    background: var(--tuf-bg);
+    color: var(--tuf-text);
+    font-size: var(--tuf-text-body);
+    line-height: var(--tuf-leading-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+  :focus-visible {
+    outline: 2px solid var(--tuf-focus);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  button {
+    cursor: pointer;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tuf-link::after {
+    transition: none;
+  }
+  .tuf-input {
+    transition: none;
+  }
+}

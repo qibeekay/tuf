@@ -1,0 +1,143 @@
+/* ============================================================
+   TUF design tokens — refined editorial system.
+   Derived from the TUF logo: primary blue #0612F4, deep navy
+   #000035, black wordmark, white, paired with warm sand neutrals.
+   ============================================================ */
+
+:root {
+  /* ---- Brand blue (logo) — used with restraint for primary actions & links ---- */
+  --tuf-blue-50: #eef0ff;
+  --tuf-blue-100: #dfe2fe;
+  --tuf-blue-200: #bfc4fd;
+  --tuf-blue-300: #8f97fb;
+  --tuf-blue-400: #4b55f7;
+  --tuf-blue-500: #0612f4; /* primary — 8.3:1 on white */
+  --tuf-blue-600: #0510cc;
+  --tuf-blue-700: #040ca0;
+  --tuf-blue-800: #03097a;
+
+  /* ---- Deep navy (logo) — one dark impact band + footer ---- */
+  --tuf-navy-950: #000035;
+  --tuf-navy-900: #0a0a47;
+  --tuf-navy-800: #17175a;
+  --tuf-navy-700: #2b2b70;
+  --tuf-navy-500: #5a5a8c;
+  --tuf-navy-300: #b4b4d2;
+
+  /* ---- Warm sand neutrals (paper, never cold grey) ---- */
+  --tuf-black: #000000;
+  --tuf-white: #ffffff;
+  --tuf-sand-50: #faf8f4;
+  --tuf-sand-100: #f3efe8;
+  --tuf-sand-200: #e8e2d7;
+  --tuf-sand-300: #d8d0c2;
+
+  /* ---- Status (always paired with text/icon, never colour alone) ---- */
+  --tuf-success: #0b7a43;
+  --tuf-success-bg: #e6f4ec;
+  --tuf-warning: #8a5300;
+  --tuf-warning-bg: #fcf0d9;
+  --tuf-danger: #b4232b;
+  --tuf-danger-bg: #fce8e8;
+  --tuf-info: var(--tuf-blue-600);
+  --tuf-info-bg: var(--tuf-blue-50);
+
+  /* ---- Semantic roles (light theme) ---- */
+  --tuf-bg: var(--tuf-white);
+  --tuf-bg-alt: var(--tuf-sand-50);
+  --tuf-surface: var(--tuf-white);
+  --tuf-surface-sunken: var(--tuf-sand-100);
+  --tuf-text: #111126;
+  --tuf-text-muted: #4a4a63; /* > 8:1 on white */
+  --tuf-text-subtle: #64647e; /* > 5.5:1 on white */
+  --tuf-line: #e6e2da;
+  --tuf-line-strong: #cec8bc;
+  --tuf-accent: var(--tuf-blue-500);
+  --tuf-accent-hover: var(--tuf-blue-600);
+  --tuf-accent-soft: var(--tuf-blue-50);
+  --tuf-on-accent: var(--tuf-white);
+  --tuf-focus: var(--tuf-blue-500);
+
+  /* ---- Self-hosted typography (Plus Jakarta Sans + Inter) ---- */
+  --tuf-font-display: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif; /* 600, 700 */
+  --tuf-font-body: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif; /* 400, 500, 600 */
+
+  /* ---- Fluid editorial type scale (390px -> 1280px) ---- */
+  --tuf-text-display: clamp(2.25rem, 1.5rem + 3vw, 3.875rem);
+  --tuf-text-h1: clamp(1.9375rem, 1.45rem + 2vw, 3.125rem);
+  --tuf-text-h2: clamp(1.5625rem, 1.25rem + 1.25vw, 2.25rem);
+  --tuf-text-h3: clamp(1.25rem, 1.1rem + 0.55vw, 1.5625rem);
+  --tuf-text-h4: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --tuf-text-lead: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  --tuf-text-body: 1rem;
+  --tuf-text-small: 0.9375rem;
+  --tuf-text-caption: 0.8125rem;
+  --tuf-leading-tight: 1.08;
+  --tuf-leading-snug: 1.24;
+  --tuf-leading-body: 1.68;
+  --tuf-measure: 64ch; /* comfortably under 70 characters per line */
+
+  /* ---- Spacing (4px base) ---- */
+  --tuf-space-1: 0.25rem;
+  --tuf-space-2: 0.5rem;
+  --tuf-space-3: 0.75rem;
+  --tuf-space-4: 1rem;
+  --tuf-space-6: 1.5rem;
+  --tuf-space-8: 2rem;
+  --tuf-space-12: 3rem;
+  --tuf-space-16: 4rem;
+  --tuf-space-24: 6rem;
+  --tuf-section: clamp(4.5rem, 3rem + 5.5vw, 7.5rem);
+
+  /* ---- Shape: refined 12–20px radii (no 36px blobs) ---- */
+  --tuf-radius-sm: 8px;
+  --tuf-radius-md: 12px;
+  --tuf-radius-lg: 16px;
+  --tuf-radius-xl: 20px;
+  --tuf-radius-pill: 999px;
+
+  /* ---- Elevation: hairline-first, subtle shadows only where floating ---- */
+  --tuf-shadow-1: 0 1px 2px rgb(0 0 53 / 0.05);
+  --tuf-shadow-2: 0 8px 24px -10px rgb(0 0 53 / 0.12), 0 1px 2px rgb(0 0 53 / 0.04);
+  --tuf-shadow-3: 0 20px 40px -16px rgb(0 0 53 / 0.18);
+
+  /* ---- Motion: perceptible, calm, ease-out only (no bounce) ---- */
+  --tuf-dur-press: 120ms;
+  --tuf-dur-fast: 250ms;
+  --tuf-dur-base: 450ms;
+  --tuf-dur-slow: 550ms;
+  --tuf-dur-hero: 800ms;
+  --tuf-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --tuf-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* ---- Dark theme ---- */
+[data-theme='dark'] {
+  --tuf-bg: var(--tuf-navy-950);
+  --tuf-bg-alt: #05053f;
+  --tuf-surface: var(--tuf-navy-900);
+  --tuf-surface-sunken: #04043a;
+  --tuf-text: #f3f3fb;
+  --tuf-text-muted: #c8c8e0;
+  --tuf-text-subtle: #a3a3c4;
+  --tuf-line: #23235f;
+  --tuf-line-strong: #36367a;
+  --tuf-accent: var(--tuf-blue-300);
+  --tuf-accent-hover: var(--tuf-blue-200);
+  --tuf-accent-soft: #10106a;
+  --tuf-on-accent: var(--tuf-navy-950);
+  --tuf-focus: var(--tuf-blue-300);
+  --tuf-success-bg: #0b2e22;
+  --tuf-warning-bg: #2f2208;
+  --tuf-danger-bg: #3a0f16;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --tuf-dur-press: 0ms;
+    --tuf-dur-fast: 0ms;
+    --tuf-dur-base: 0ms;
+    --tuf-dur-slow: 0ms;
+    --tuf-dur-hero: 0ms;
+  }
+}
